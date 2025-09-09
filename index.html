@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang=""pt-br>
+<head>
+    <meta charset="UTF-8">
+    <title>Validação de números</title>
+    <style>
+        .success {color: green;}
+        .error {color: red;}
+    </style>
+</head> 
+<body>
+    <form id="numberForm">
+        <label for="campoA">Campo A:</label>
+        <input type="number" id="campoA" name="campoA" required>
+        <br><br>
+        <label for="campoB">Campo B:</label>
+        <input type="number" id="campoB" name="campoB" required>
+        <br><br>
+        <button type="submit">Enviar</button>
+    </form>
+    <p id="mensagem"></p>
+
+    <script>
+        const form = document.getElementById('numberForm');
+        const mensagem = document.getElementById('mensagem');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); //evita o envio padrão do formulario
+
+            const campoA = Number(document.getElementById('campoA').value);
+            const campoB = Number(document.getElementById('campoB').value);
+
+            if(campoB > campoA){
+                mensagem.textContent = 'Formulario válido numero B é menor que o numero A';
+                mensagem.className = 'success';
+            }else{
+                mensagem.textContent = 'Formulario invalido numero B deve ser maior que o numero A';
+                mensagem.className = 'error';
+            }
+        });
+    </script>
+</body>
+</html>
